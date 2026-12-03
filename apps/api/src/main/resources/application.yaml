@@ -1,0 +1,20 @@
+# Podešavanja su ista za sve u timu. Ko ima drugačiju lozinku za MySQL,
+# postavi varijable okruženja DB_USER / DB_PASSWORD i NE mijenja ovaj fajl.
+spring:
+  application:
+    name: kud-evidencija-api
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:kud}?serverTimezone=Europe/Sarajevo
+    username: ${DB_USER:kud_app}
+    password: ${DB_PASSWORD:kud_lokalno}
+  jpa:
+    hibernate:
+      # Tabele pravi SAMO Flyway. Hibernate samo provjerava da se entiteti slažu sa tabelama.
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
