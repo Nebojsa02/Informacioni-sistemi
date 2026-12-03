@@ -1,0 +1,38 @@
+# --- Java / Spring Boot (apps/api)
+target/
+*.class
+*.log
+hs_err_pid*
+
+# --- React Native / Expo (apps/mobile)
+node_modules/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+expo-env.d.ts
+.metro-health-check*
+npm-debug.*
+
+# --- Ključevi za objavu mobilne aplikacije (nikad u git!)
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# --- Editori (svako ima svoja podešavanja)
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# --- Tajne i lokalna podešavanja (nikad u git!)
+.env
+.env.*
+!.env.example
+application-local.yml
+
+# --- Sistem
+.DS_Store
+Thumbs.db

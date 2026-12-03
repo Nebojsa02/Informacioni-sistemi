@@ -1,0 +1,16 @@
+# Git sam odluči šta je tekst i u repou ga uvijek čuva sa LF krajem reda.
+* text=auto eol=lf
+
+# Windows skripte moraju imati CRLF, inače ne rade.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binarni fajlovi: Git ih nikad ne mijenja.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.jar binary
+*.ttf binary
+*.woff2 binary
