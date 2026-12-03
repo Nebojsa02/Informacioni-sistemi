@@ -1,5 +1,14 @@
-import { Stack } from 'expo-router';
+import { Slot } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 
-export default function Raspored() {
-  return <Stack screenOptions={{ title: 'KUD Evidencija' }} />;
+import { AuthProvider } from '../auth/AuthContext';
+
+/** Korijen aplikacije: cijela aplikacija zna ko je prijavljen. */
+export default function KorijenskiRaspored() {
+  return (
+    <AuthProvider>
+      <StatusBar style="dark" />
+      <Slot />
+    </AuthProvider>
+  );
 }
