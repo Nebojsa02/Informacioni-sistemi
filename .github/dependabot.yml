@@ -1,0 +1,21 @@
+# Jednom sedmično otvara PR-ove za nove verzije biblioteka (CI ih odmah provjeri).
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /apps/api
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /apps/mobile
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    ignore:
+      # Expo paketi se nadograđuju zajedno komandom `npx expo install --fix`, ne pojedinačno.
+      - dependency-name: "expo*"
+      - dependency-name: "@expo/*"
+      - dependency-name: "react"
+      - dependency-name: "react-dom"
+      - dependency-name: "react-native*"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

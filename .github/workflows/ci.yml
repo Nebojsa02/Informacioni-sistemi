@@ -1,0 +1,66 @@
+# Automatska provjera svakog push-a na main i svakog pull requesta.
+# Ako je nešto crveno, PR se ne spaja dok se ne popravi.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Spring Boot + MySQL)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    services:
+      # MySQL radi samo na GitHub-ovom serveru za vrijeme testova. Ista verzija kao kod tima.
+      mysql:
+        image: mysql:8.0.41
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: kud_test
+          MYSQL_USER: kud_app
+          MYSQL_PASSWORD: kud_lokalno
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build i testovi
+        run: ./mvnw -B verify
+
+  frontend:
+    name: Frontend (Expo PWA)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci
+      - name: Provjera tipova
+        run: npm run typecheck
+      - name: Web build (PWA)
+        run: npm run build:web

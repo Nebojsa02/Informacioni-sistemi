@@ -1,0 +1,15 @@
+# Ko mora odobriti izmjene ovih fajlova (zajednička osnova).
+# Ostale fajlove (moduli) odobrava bilo koji kolega.
+
+/.github/                                              @Nebojsa02
+/db/                                                   @Nebosha02
+/apps/api/pom.xml                                      @Nebojsa02
+/apps/api/src/main/resources/application.yaml          @Nebojsa02
+/apps/api/src/main/resources/db/migration/             @Nebojsa02
+/apps/api/src/main/java/ba/kud/evidencija/config/      @Nebojsa02
+/apps/api/src/main/java/ba/kud/evidencija/common/      @Nebojsa02
+/apps/mobile/package.json                              @Nebojsa02
+/apps/mobile/src/auth/                                 @Nebojsa02
+/apps/mobile/src/components/                           @Nebojsa02
+/apps/mobile/src/api/klijent.ts                        @Nebojsa02
+/apps/mobile/src/app/_layout.tsx                       @Nebojsa02
