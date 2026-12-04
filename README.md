@@ -13,18 +13,20 @@
 
 | Program | Verzija |
 |---|---|
-| JDK | **21** ili novija |
 | Node.js | **26 LTS** (ista kod svih!) |
-| MySQL | **8.0.41** |
 
-Kod kloniranja repozitorijuma: Na pitanje „Add files to Git?“ za `.idea` fajlove → **Don't Add**.
+Maven NE instalirate — projekat ima `mvnw` koji ga sam skine.
 
-### 2. Baza (samo prvi put)
+### 2. Klonirajte repo
+IntelliJ → **File → New → Project from Version Control** → `https://github.com/Nebojsa02/Informacioni-sistemi.git`.
+Na pitanje „Add files to Git?“ za `.idea` fajlove → **Don't Add**.
+
+### 3. Baza (samo prvi put)
 MySQL Workbench (kao root) → **File → Open SQL Script** → `db/kreiraj-bazu.sql` → munja.
-Zadnji red mora pokazati: `8.0.41 | utf8mb4 | utf8mb4_0900_ai_ci | 1`.
+Zadnji red mora pokazati verziju **8.0.x**, `utf8mb4`, `utf8mb4_0900_ai_ci` i `1`.
 **Tabele ne pravite ručno** — pravi ih backend iz migracija.
 
-### 3. Backend
+### 4. Backend
 - IntelliJ: desni klik na `apps/api/pom.xml` → **Add as Maven Project**
 - Pokretanje: zelena strelica u `ApiApplication.java`
 - Provjera: http://localhost:8080/api/status → `"status":"OK"`
@@ -40,7 +42,7 @@ Zadnji red mora pokazati: `8.0.41 | utf8mb4 | utf8mb4_0900_ai_ci | 1`.
 Drugačija MySQL lozinka? NE mijenjajte `application.yaml` — u IntelliJ-u:
 Run → Edit Configurations → Environment variables → `DB_USER=...;DB_PASSWORD=...`
 
-### 4. Frontend
+### 5. Frontend
 ```
 cd apps\mobile
 npm install
@@ -57,9 +59,30 @@ Oznaka „Server: OK“ na početnoj = frontend vidi backend.
 | `...\apps\api` | `.\mvnw.cmd ...` |
 | `...\apps\mobile` | `npm ...`, `npx expo ...` |
 
+## Svaki dan
+
+Naziv grane: `<ime>/<kratak-naziv-taska>` — mala slova, bez naših slova, crtice umjesto razmaka
+(npr. `nebojsa/kreiranje-termina`, `andjela/obavjestenja`).
+
+```
+git checkout main
+git pull                                       # 1. najnovije stanje
+git checkout -b nebojsa/kreiranje-termina      # 2. nova grana za ovaj task
+                                               # 3. radite, commit često
+git add .
+git commit -m "Provjera zauzetosti sale"
+git push -u origin nebojsa/kreiranje-termina   # 4. push
+```
+
+5. GitHub: **Compare & pull request** → popunite checklistu i `Closes #<broj issue-a>` → **Create pull request**
+6. Sačekajte zeleni CI i odobrenje kolege → **Squash and merge** → **Delete branch**
+7. Lokalno: `git checkout main`, `git pull`, `git branch -d <grana>`
+
+Ako grana živi duže od dana: svako jutro na svojoj grani `git pull origin main`.
+
 ## Pravila tima
 
-1. **Jedan slučaj upotrebe = jedan issue = jedna grana = jedan PR.**
+1. **Jedan task (slučaj upotrebe) = jedan issue = jedna grana = jedan PR.** Nikad direktno na `main`.
 2. **Svoj modul u svojim fajlovima:**
    - ekran: `apps/mobile/src/app/(app)/<modul>.tsx` (šablon: `termini.tsx`)
    - probni podaci: `apps/mobile/src/mock/<modul>.ts`
@@ -83,8 +106,8 @@ Oznaka „Server: OK“ na početnoj = frontend vidi backend.
 7. **Expo paketi:** `npx expo install <paket>`, nikad `npm install`.
 8. **`package-lock.json` se ne spaja ručno:** kod konflikta uzmite verziju sa `main` i pokrenite `npm install`.
 9. **Tekstovi u aplikaciji** su na ijekavici.
-10. **API se isprobava preko Swaggera.** Prije PR-a otvorite Swagger i provjerite da vaš
-    endpoint radi.
+10. **API se isprobava preko Swaggera.** Prije PR-a otvorite Swagger i provjerite da vaš endpoint radi.
+11. **Crveni CI se ne spaja.** Otvorite log na PR-u (tab Checks), popravite i ponovo push.
 
 ## Česti problemi
 
@@ -96,5 +119,7 @@ Oznaka „Server: OK“ na početnoj = frontend vidi backend.
 | `Access denied for user 'kud_app'` | Pokrenite `db/kreiraj-bazu.sql` |
 | `Communications link failure` | MySQL ne radi: Services → MySQL80 → Start |
 | `Port 8080 was already in use` | Backend već radi — zaustavite ga (crveni kvadrat) |
+| Backend: `Migration checksum mismatch` | Promijenjena već izvršena migracija. U Workbench-u `DROP DATABASE kud; DROP DATABASE kud_test;` → pokrenite `db/kreiraj-bazu.sql` → pokrenite backend |
+| PR: „This branch has conflicts“ | Dugme **Update branch** na PR-u; ako ne može: lokalno na svojoj grani `git pull origin main`, riješite konflikt, push |
 | IntelliJ nudi „Run npm install“ | Ignorišite; pakete instalirajte iz terminala |
 | CI pada sa `Permission denied` za `mvnw` | `git update-index --chmod=+x apps/api/mvnw` |
