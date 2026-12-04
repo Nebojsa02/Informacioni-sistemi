@@ -23,6 +23,9 @@ public class SecurityConfig {
     /** Putanje dostupne bez prijave. */
     public static final String[] JAVNE_PUTANJE = {
         "/api/status",
+        "/v3/api-docs/**",
+        "/swagger-ui/**",
+        "/swagger-ui.html",
     };
 
     @Bean
