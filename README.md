@@ -28,6 +28,9 @@ Zadnji red mora pokazati: `8.0.41 | utf8mb4 | utf8mb4_0900_ai_ci | 1`.
 - IntelliJ: desni klik na `apps/api/pom.xml` → **Add as Maven Project**
 - Pokretanje: zelena strelica u `ApiApplication.java`
 - Provjera: http://localhost:8080/api/status → `"status":"OK"`
+- **Dokumentacija API-ja (Swagger):** http://localhost:8080/swagger-ui.html
+  Ovdje su SVI endpointi, sami se pojave kad neko napravi kontroler.
+  Isprobavanje: klik na endpoint → **Try it out** → **Execute**. Postman nije potreban.
 - Testovi (terminal):
   ```
   cd apps\api
@@ -80,6 +83,8 @@ Oznaka „Server: OK“ na početnoj = frontend vidi backend.
 7. **Expo paketi:** `npx expo install <paket>`, nikad `npm install`.
 8. **`package-lock.json` se ne spaja ručno:** kod konflikta uzmite verziju sa `main` i pokrenite `npm install`.
 9. **Tekstovi u aplikaciji** su na ijekavici.
+10. **API se isprobava preko Swaggera.** Prije PR-a otvorite Swagger i provjerite da vaš
+    endpoint radi.
 
 ## Česti problemi
 
