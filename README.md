@@ -7,14 +7,17 @@
 | `db/kreiraj-bazu.sql` | Pravi lokalnu bazu i korisnika — pokreće se JEDNOM |
 | `.github/` | CI, šabloni za PR i issue, CODEOWNERS, Dependabot |
 
-## Kako početi (jednom, ~30 min)
+## Kako početi
 
 ### 1. Instalirajte
 
 | Program | Verzija |
 |---|---|
+| JDK | **21** ili novija |
 | Node.js | **26 LTS** (ista kod svih!) |
 | MySQL | **8.0.41** |
+
+Kod kloniranja repozitorijuma: Na pitanje „Add files to Git?“ za `.idea` fajlove → **Don't Add**.
 
 ### 2. Baza (samo prvi put)
 MySQL Workbench (kao root) → **File → Open SQL Script** → `db/kreiraj-bazu.sql` → munja.
